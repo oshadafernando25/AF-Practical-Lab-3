@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<body>
+
+<h2>JavaScript Promise</h2>
+<p id="demo"></p>
+
+<script>
+function myMarksDisplayer(value) {
+  document.getElementById("demo").innerHTML = value;
+}
+
+let myPromise = new Promise(function(resolve, reject) {
+  let marks = -60;
+
+  if (marks <= 100 && marks >= 0) {
+    resolve("Your marks is : " + marks);
+  } else {
+    reject("Invalid marks");
+  }
+});
+
+myPromise.then(
+  function(value) { myMarksDisplayer(value); },
+  function(error) { myMarksDisplayer(error); }
+);
+</script>
+
+</body>
+</html>
